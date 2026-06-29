@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1" author="gleb">
+        <comment>Create initial database schema from JPA entities</comment>
+
+        <!-- Table: client -->
+        <createTable tableName="client">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(128)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="VARCHAR(128)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_client_email"/>
+            </column>
+            <column name="phone_number" type="VARCHAR(128)"/>
+            <column name="pas_hash" type="VARCHAR(256)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Table: category -->
+        <createTable tableName="category">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(128)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Table: product -->
+        <createTable tableName="product">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="category_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(128)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR(512)"/>
+        </createTable>
+
+        <!-- Table: basket -->
+        <createTable tableName="basket">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="client_id" type="BIGINT">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_basket_client"/>
+            </column>
+        </createTable>
+
+        <!-- Table: basket_product -->
+        <createTable tableName="basket_product">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="product_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="basket_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="count" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Table: favorite -->
+        <createTable tableName="favorite">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="client_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="product_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addUniqueConstraint tableName="favorite" 
+                             columnNames="client_id, product_id" 
+                             constraintName="uk_favorite_client_product"/>
+
+        <!-- Table: post -->
+        <createTable tableName="post">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(128)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_post_name"/>
+            </column>
+        </createTable>
+
+        <!-- Table: employee -->
+        <createTable tableName="employee">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="post_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="VARCHAR(128)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_employee_email"/>
+            </column>
+            <column name="phone_number" type="VARCHAR(128)"/>
+            <column name="pas_hash" type="VARCHAR(256)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Table: pickup_point -->
+        <createTable tableName="pickup_point">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="owner_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="address" type="VARCHAR(128)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Table: payment_status -->
+        <createTable tableName="payment_status">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(128)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_payment_status_name"/>
+            </column>
+        </createTable>
+
+        <!-- Table: order_status -->
+        <createTable tableName="order_status">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(128)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_order_status_name"/>
+            </column>
+        </createTable>
+
+        <!-- Table: rule -->
+        <createTable tableName="rule">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="expression" type="VARCHAR(1024)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR(512)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Table: promocode -->
+        <createTable tableName="promocode">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="rule_id" type="BIGINT"/>
+            <column name="product_id" type="BIGINT"/>
+            <column name="code" type="VARCHAR(128)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_promocode_code"/>
+            </column>
+            <column name="percent" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="begin_date_time" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_date_time" type="TIMESTAMP"/>
+        </createTable>
+
+        <!-- Table: orders -->
+        <createTable tableName="orders">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="client_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="pickup_point_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="payment_status_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="courier_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="promocode_id" type="BIGINT"/>
+            <column name="datetime" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Table: order_product -->
+        <createTable tableName="order_product">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="product_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="order_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="order_status_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="count" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="datetime" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Table: card_brand -->
+        <createTable tableName="card_brand">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(128)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_card_brand_name"/>
+            </column>
+        </createTable>
+
+        <!-- Table: client_card -->
+        <createTable tableName="client_card">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="card_brand_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="client_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="token" type="VARCHAR(256)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_numbers" type="VARCHAR(4)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Table: product_price -->
+        <createTable tableName="product_price">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="product_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="begin_date_time" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_date_time" type="TIMESTAMP"/>
+        </createTable>
+
+        <!-- Table: discount -->
+        <createTable tableName="discount">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="product_id" type="BIGINT"/>
+            <column name="rule_id" type="BIGINT"/>
+            <column name="percent" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="begin_date_time" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_date_time" type="TIMESTAMP"/>
+        </createTable>
+
+        <!-- Table: review -->
+        <createTable tableName="review">
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="product_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="client_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR(512)"/>
+            <column name="rating" type="SMALLINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="useful" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Foreign Keys -->
+        <addForeignKeyConstraint baseTableName="product" 
+                                 baseColumnNames="category_id"
+                                 constraintName="fk_product_category"
+                                 referencedTableName="category"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="basket" 
+                                 baseColumnNames="client_id"
+                                 constraintName="fk_basket_client"
+                                 referencedTableName="client"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="basket_product" 
+                                 baseColumnNames="basket_id"
+                                 constraintName="fk_basket_product_basket"
+                                 referencedTableName="basket"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="basket_product" 
+                                 baseColumnNames="product_id"
+                                 constraintName="fk_basket_product_product"
+                                 referencedTableName="product"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="favorite" 
+                                 baseColumnNames="client_id"
+                                 constraintName="fk_favorite_client"
+                                 referencedTableName="client"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="favorite" 
+                                 baseColumnNames="product_id"
+                                 constraintName="fk_favorite_product"
+                                 referencedTableName="product"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="employee" 
+                                 baseColumnNames="post_id"
+                                 constraintName="fk_employee_post"
+                                 referencedTableName="post"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="orders" 
+                                 baseColumnNames="client_id"
+                                 constraintName="fk_order_client"
+                                 referencedTableName="client"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="orders" 
+                                 baseColumnNames="pickup_point_id"
+                                 constraintName="fk_order_pickup_point"
+                                 referencedTableName="pickup_point"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="orders" 
+                                 baseColumnNames="payment_status_id"
+                                 constraintName="fk_order_payment_status"
+                                 referencedTableName="payment_status"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="orders" 
+                                 baseColumnNames="courier_id"
+                                 constraintName="fk_order_courier"
+                                 referencedTableName="employee"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="orders" 
+                                 baseColumnNames="promocode_id"
+                                 constraintName="fk_order_promocode"
+                                 referencedTableName="promocode"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="order_product" 
+                                 baseColumnNames="product_id"
+                                 constraintName="fk_order_product_product"
+                                 referencedTableName="product"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="order_product" 
+                                 baseColumnNames="order_id"
+                                 constraintName="fk_order_product_order"
+                                 referencedTableName="orders"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="order_product" 
+                                 baseColumnNames="order_status_id"
+                                 constraintName="fk_order_product_status"
+                                 referencedTableName="order_status"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="client_card" 
+                                 baseColumnNames="card_brand_id"
+                                 constraintName="fk_client_card_brand"
+                                 referencedTableName="card_brand"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="client_card" 
+                                 baseColumnNames="client_id"
+                                 constraintName="fk_client_card_client"
+                                 referencedTableName="client"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="product_price" 
+                                 baseColumnNames="product_id"
+                                 constraintName="fk_product_price_product"
+                                 referencedTableName="product"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="discount" 
+                                 baseColumnNames="product_id"
+                                 constraintName="fk_discount_product"
+                                 referencedTableName="product"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="discount" 
+                                 baseColumnNames="rule_id"
+                                 constraintName="fk_discount_rule"
+                                 referencedTableName="rule"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="promocode" 
+                                 baseColumnNames="product_id"
+                                 constraintName="fk_promocode_product"
+                                 referencedTableName="product"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="promocode" 
+                                 baseColumnNames="rule_id"
+                                 constraintName="fk_promocode_rule"
+                                 referencedTableName="rule"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="review" 
+                                 baseColumnNames="product_id"
+                                 constraintName="fk_review_product"
+                                 referencedTableName="product"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="review" 
+                                 baseColumnNames="client_id"
+                                 constraintName="fk_review_client"
+                                 referencedTableName="client"
+                                 referencedColumnNames="id"/>
+
+    </changeSet>
+
+</databaseChangeLog>

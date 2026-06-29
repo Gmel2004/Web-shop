@@ -1,0 +1,168 @@
+# Secrets directory
+secrets/
+
+# Generated schema files
+generated-schema.sql
+
+# Compiled class files
+*.class
+
+# Log files
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Virtual machine crash logs
+hs_err_pid*
+replay_pid*
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Gradle
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!/**/src/main/**/build/
+!/**/src/test/**/build/
+
+# Spring Boot
+spring-boot-starter.log
+application-local.properties
+application-dev.properties
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!/**/src/main/**/out/
+!/**/src/test/**/out/
+workspace.xml
+tasks.xml
+usage.statistics.xml
+dictionaries/
+shelf/
+
+# IntelliJ IDEA - Database Tools (datasources metadata)
+.idea/dataSources/
+.idea/dataSources.xml
+.idea/dataSources.local.xml
+.idea/sqlDataSources.xml
+.idea/dynamic.xml
+.idea/uiDesigner.xml
+.idea/dbnavigator.xml
+
+# Eclipse
+.classpath
+.factorypath
+.project
+.settings/
+bin/
+tmp/
+.metadata
+.recommenders
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+*~
+.#*
+.*.md.html
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*.sw?
+*~.nib
+local.properties
+.attach_pid*
+
+# Sensitive data
+application-secret.properties
+secrets.yml
+*.key
+*.pem
+*.p12
+*.jks
+
+# Test coverage
+.jacoco/
+jacoco.exec
+
+# Build directories
+/code
+activemq-data
+dump.rdb
+lib/
+manifest.yml
+overridedb.*
+.flattened-pom.xml
+interpolated*.xml
+build.log
+_site/
+MANIFEST.MF
+
+# Cache
+.gradletasknamecache
+.sts4-cache
+.git-hooks/
+/.kotlin/
+
+# Node (if frontend exists)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Spring specific
+.springBeans
